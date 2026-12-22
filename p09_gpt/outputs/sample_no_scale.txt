@@ -1,0 +1,9 @@
+$ ./vl -m p09_gpt generate 'I want to cancel my order' --model fault-no-scale
+
+== fault-no-scale, cache on, fault: none ==
+Customer: I want to cancel my order
+Agent: I'm here to assist you in checking the process. To get started, I'm here to help you, please provide me with the details about the details of the necessary information you with the problem you with the necessary details of your satisfaction and we can I'm here to assist you in checking the process
+
+prompt tokens / new tokens                     11 / 60
+TTFT                                           4.69 ms  (load 11.8)
+decode speed                                   144.34 tokens/s

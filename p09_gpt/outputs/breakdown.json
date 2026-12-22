@@ -1,0 +1,15 @@
+{
+ "other_cores": 3.51,
+ "omp_wait_policy": "not set",
+ "prompt_tokens": 512,
+ "weights_gb": 0.497759232,
+ "bandwidth_gb_s": 12.908859470546528,
+ "decode_ms": 49.44277787581086,
+ "parts_ms": {
+  "tokenize": 3.329494036734104,
+  "prefill": 298.4898239374161,
+  "pick a token": 0.16434583812952042,
+  "to text": 0.010371208190917969
+ },
+ "load": 11.65673828125
+}

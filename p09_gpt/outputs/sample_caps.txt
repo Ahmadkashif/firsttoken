@@ -1,0 +1,9 @@
+$ ./vl -m p09_gpt generate 'I WANT TO CANCEL MY ORDER'
+
+== own, cache on, fault: none ==
+Customer: I WANT TO CANCEL MY ORDER
+Agent: We're here to assist you in finding the information you need to report any problems you may be facing. Your feedback is important to us, and we want to ensure that you receive the appropriate support. To better assist you, could you please provide more details about the specific issues you're facing? This
+
+prompt tokens / new tokens                     25 / 60
+TTFT                                           33.56 ms  (load 11.2)
+decode speed                                   290.83 tokens/s

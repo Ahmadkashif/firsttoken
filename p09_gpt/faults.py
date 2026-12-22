@@ -14,7 +14,7 @@ from p09_gpt.model import GPTConfig
 
 TRAIN_FAULTS = {
     "none": "healthy run",
-    "no-mask": "tokens can see the future: loss looks far too good, text is broken",
+    "no-mask": "tokens can see the future: after a few hundred steps loss looks far too good, text is broken",
     "no-scale": "attention scores are not divided by sqrt(d_k)",
     "no-shift": "the target is the input itself: loss collapses, the model only copies",
 }

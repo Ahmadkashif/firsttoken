@@ -24,7 +24,7 @@ def prompts(gpt2_tokenizer, splits):
     return [gpt2_tokenizer.encode(p) for p in parity_prompts(6)]
 
 
-@pytest.mark.xfail(strict=False, reason="Rounding alone gives about 2.4e-4 in fp32, because GPT-2's logits are in "
+@pytest.mark.xfail(strict=False, reason="Rounding alone gives up to 6.4e-4 in fp32, because GPT-2's logits are in "
                                         "the hundreds. The fp64 test shows no gap beyond rounding.")
 def test_logits_fp32(gpt2_model, reference, prompts):
     rows = compare_logits(gpt2_model, reference, prompts)

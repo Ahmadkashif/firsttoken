@@ -1,0 +1,9 @@
+$ ./vl -m p09_gpt eval --on librispeech
+
+== 'support' on librispeech: the same tokens for both models ==
+model         loss (nats/token)  perplexity  bits per byte
+------------  -----------------  ----------  -------------
+bigram table             11.798   132991.08         13.949
+our GPT                   7.881     2646.84          9.318
+tokens scored                                  163,840
+bytes per token                                1.22

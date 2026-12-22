@@ -1,0 +1,26 @@
+$ ./vl -m p09_gpt bench
+before the run: cores0-7 busy 12%
+
+== TTFT and tokens/s: gpt2, cpu, 8 threads, 16 new tokens, 3 repeats ==
+load average at start                          8.59
+prompt  cache  TTFT ms  best   ms/token  best   tokens/s  best  load
+------  -----  -------  -----  --------  -----  --------  ----  ----
+    16  on        55.8   50.5      46.9   41.5      17.3  20.2  11.5
+    16  off       54.3   52.0      55.4   46.6      17.5  18.9  11.5
+    64  on        72.0   67.9      47.7   39.8      20.3  21.7  11.5
+    64  off       69.1   61.7      73.3   57.5      12.0  15.1  11.5
+   128  on       100.2   88.0      50.8   42.5      18.4  21.8  11.5
+   128  off       99.5   97.2      95.4   76.3       9.8  11.3  11.5
+   256  on       153.0  145.2      50.2   43.5      19.8  20.2  11.5
+   256  off      154.0  148.5     163.2  137.6       5.7   6.5  11.5
+   512  on       342.3  331.4      52.8   46.2      16.2  18.0  11.5
+   512  off      318.9  281.6     314.6  265.5       3.2   3.3  11.5
+   900  on       543.1  540.2      53.1   47.3      16.7  19.4  11.5
+   900  off      538.5  469.3     532.2  470.3       1.8   1.9  11.5
+cache speedup per token                        16: 1.2x, 64: 1.5x, 128: 1.9x, 256: 3.3x, 512: 6.0x, 900: 10.0x
+cached and uncached tokens identical           True
+OMP_WAIT_POLICY                                not set
+cores busy with other programs                 4.19 of 16  (busy: expect noisy timings)
+Medians on a shared machine. 'best' is the fastest single run.
+saved                                          p09_gpt/outputs/bench_gpt2.png
+after the run: cores0-7 busy 12%

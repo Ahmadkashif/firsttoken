@@ -49,6 +49,7 @@ ALL_RUNS = [
     ("sample_offtopic", ["generate", "what is the capital of France?"]),
     ("sample_hot", ["generate", ASK, "--temperature", "1.8"]),
     ("sample_no_mask", ["generate", ASK, "--model", "fault-no-mask"]),
+    ("sample_no_mask_long", ["generate", ASK, "--model", "fault-no-mask-long"]),
     ("sample_no_scale", ["generate", ASK, "--model", "fault-no-scale"]),
     ("sample_no_shift", ["generate", ASK, "--model", "fault-no-shift"]),
     ("sample_short", ["generate", ASK, "--model", "short"]),
@@ -100,8 +101,8 @@ def build_model_commands(sub) -> None:
     add_shape_flags(sub.add_parser("shapes", help="tensor shapes and parameter counts"))
     p = sub.add_parser("attention", help="print and plot one GPT-2 attention head")
     p.add_argument("text", nargs="?", default="The caller lost her card so she")
-    p.add_argument("--layer", type=int, default=5)
-    p.add_argument("--head", type=int, default=1)
+    p.add_argument("--layer", type=int, default=2)
+    p.add_argument("--head", type=int, default=9)
     p.add_argument("--no-scale", action="store_true")
     p.add_argument("--no-mask", action="store_true")
     sub.add_parser("overfit", help="memorize one batch").add_argument("--steps", type=int, default=200)

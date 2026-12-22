@@ -1,0 +1,16 @@
+$ ./vl -m p09_gpt attention 'The caller lost her card so she' --no-mask
+
+== GPT-2 layer 2, head 9: each row reads from the columns ==
+token    The    caller   lost   her   card   so    she
+-------  ----  -------  -----  ----  -----  ----  ----
+The      0.00     0.10   0.16  0.20   0.12  0.21  0.20
+ caller  0.33     0.06   0.20  0.08   0.20  0.04  0.09
+ lost    0.03     0.19   0.00  0.04   0.42  0.02  0.29
+ her     0.03     0.05   0.02  0.02   0.38  0.03  0.48
+ card    0.06     0.04   0.08  0.08   0.10  0.28  0.37
+ so      0.03     0.02   0.03  0.03   0.35  0.01  0.53
+ she     0.14     0.05   0.05  0.06   0.46  0.08  0.18
+variance of raw Q.K scores                     445.60
+variance after dividing by sqrt(64) = 8        6.96
+average largest weight per row                 0.40
+saved                                          p09_gpt/outputs/attention_nomask.png

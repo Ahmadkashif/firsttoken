@@ -1,0 +1,18 @@
+$ ./vl -m p09_gpt train --name short --steps 150 --warmup 15 --eval-every 50
+
+== Train 'short': 4 layers, width 256, vocab 2048 ==
+parameters                                     3.75 million
+tokens per step                                4096
+training tokens available                      3,968,859
+fault                                          none
+load average at start                          20.31
+step     1  train 7.661  val 7.483  bits/byte 2.434  grad norm 4.01    0.0 min  load 20.0
+step    50  train 3.830  val 3.978  bits/byte 1.294  grad norm 0.92    1.7 min  load 25.6
+step   100  train 3.364  val 3.426  bits/byte 1.115  grad norm 0.82    3.9 min  load 26.7
+step   150  train 3.018  val 3.248  bits/byte 1.056  grad norm 0.66    6.3 min  load 29.4
+median training speed                          1,970 tokens/s
+stopped early by --max-minutes                 False
+saved                                          checkpoints/short.pt
+steps  val loss  perplexity  bits/byte  minutes  tokens/s
+-----  --------  ----------  ---------  -------  --------
+  150     3.130       22.88      1.010     6.26      1970

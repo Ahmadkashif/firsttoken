@@ -1,0 +1,9 @@
+$ ./vl -m p09_gpt generate 'what is the capital of France?'
+
+== own, cache on, fault: none ==
+Customer: what is the capital of France?
+Agent: Thank you for your interest in earning our products! We have aim to place your shopping experience. To get started, you can visit our website and navigate to the product page. There, you will find the items you want to purchase. Once you have the purchase details, you can add them
+
+prompt tokens / new tokens                     17 / 60
+TTFT                                           3.75 ms  (load 11.2)
+decode speed                                   340.23 tokens/s

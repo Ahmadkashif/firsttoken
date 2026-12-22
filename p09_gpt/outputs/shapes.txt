@@ -1,0 +1,21 @@
+$ ./vl -m p09_gpt shapes
+
+== cpu: 4 layers, 4 heads, width 256, context 256, vocab 2048 ==
+step                            shape (batch, time, ...)
+------------------------------  ------------------------
+token ids                       (1, 8)
+token + position embeddings     (1, 8, 256)
+Q, K, V, each split into heads  (1, 4, 8, 64)
+attention scores                (1, 4, 8, 8)
+heads joined again              (1, 8, 256)
+MLP, inside                     (1, 8, 1024)
+logits                          (1, 8, 2048)
+
+part                                      parameters  share
+----------------------------------------  ----------  ------
+token embeddings (also the output layer)  524,288      14.0%
+position embeddings                       65,536        1.7%
+attention, all layers                     1,052,672    28.1%
+MLP, all layers                           2,102,272    56.1%
+total, with LayerNorms                    3,749,376   100.0%
+extra parameters if the output layer were not tied 524,288

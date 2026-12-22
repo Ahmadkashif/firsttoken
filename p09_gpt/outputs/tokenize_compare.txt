@@ -1,0 +1,15 @@
+$ ./vl -m p09_gpt tokenize --compare
+
+== The same idea, written differently: how many tokens? ==
+text                ours                            count  GPT-2                           count
+------------------  ------------------------------  -----  ------------------------------  -----
+'order'             or|der                              2  order                               1
+' order'             order                              1   order                              1
+' Order'             Order                              1   Order                              1
+' ORDER'             O|R|D|E|R                          5   ORDER                              1
+' 555-0142'          |5|5|5|-|0|1|4|2                   9   555|-|01|42                        4
+' 5550142'           |5|5|5|0|1|4|2                     8   555|01|42                          3
+' five five five'    f|ive| f|ive| f|ive                6   five| five| five                   3
+' K-O-W-A-L-S-K-I'   K|-|O|-|W|-|A|-|L|-|S|-|K|-|I     15   K|-|O|-|W|-|A|-|L|-|S|-|K|-|I     15
+' Kowalski'          K|ow|al|s|k|i                      6   K|ow|als|ki                        4
+'🙂'                 <f0>|<9f>|<99>|<82>                 4  <f0 9f>|<99 82>                     2

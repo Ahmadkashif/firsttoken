@@ -1,0 +1,15 @@
+$ ./vl -m p09_gpt profile --phase prefill
+before the run: cores0-7 busy 9%
+
+== Profile: gpt2, prefill, 1 forward pass(es), load 7.1 ==
+operation                                    calls  self ms  share
+-------------------------------------------  -----  -------  -----
+addmm                                           48   113.92  50.3%
+copy_                                           72    45.93  20.3%
+_scaled_dot_product_flash_attention_for_cpu     12    15.35   6.8%
+add                                             25    12.54   5.5%
+gelu                                            12    12.50   5.5%
+mm                                               1    11.63   5.1%
+native_layer_norm                               25    11.03   4.9%
+linear                                          49     0.80   0.4%
+after the run: cores0-7 busy 10%

@@ -7,6 +7,7 @@ deck. Each timing prints the load average, because the machine is shared.
 from __future__ import annotations
 
 import json
+import os
 import time
 from statistics import median
 
@@ -14,12 +15,13 @@ import torch
 
 from p09_gpt import OUTPUT_DIR, bench, corpus, plots
 from p09_gpt.commands_text import pick_tokenizer
-from p09_gpt.console import heading, kv, load_average, print_table, short_path
+from p09_gpt.console import OtherWork, heading, kv, load_average, print_table, short_path
 from p09_gpt.generate import stream_text, stream_tokens
 from p09_gpt.kvcache import cache_bytes
 from p09_gpt.sampling import SamplingConfig, next_token_probs
 
 MIB = 1024 * 1024
+BUSY_CORES = 3.0           # above this, other programs are disturbing the timings
 STALE_CALLER = "Customer: My name is Dana Example and my booking code is ZEBRA-7.\nAgent: Thank you Dana, I found ZEBRA-7.\n"
 
 
@@ -121,9 +123,17 @@ def run_sampling(args) -> None:
          "logits": [round(v, 3) for v in wide.values.tolist()]}))
 
 
-def warn_if_busy() -> None:
-    if load_average() > bench.BUSY_LOAD:
-        print(f"note: load average {load_average():.1f}, so other jobs are sharing these cores")
+def wait_policy() -> str:
+    """Passive threads sleep between jobs and wake more slowly, so compare only runs with the same value."""
+    return os.environ.get("OMP_WAIT_POLICY", "not set")
+
+
+def report_other_work(other: OtherWork) -> float:
+    """The load average includes our own threads, so say separately how busy everyone else was."""
+    cores = other.cores()
+    kv("OMP_WAIT_POLICY", wait_policy())
+    kv("cores busy with other programs", cores, "of 16" + ("  (busy: expect noisy timings)" if cores > BUSY_CORES else ""))
+    return round(cores, 2)
 
 
 def run_bench(args) -> None:
@@ -135,7 +145,7 @@ def run_bench(args) -> None:
     heading(f"TTFT and tokens/s: {args.model}, {args.device}, {args.threads} threads, "
             f"{args.new_tokens} new tokens, {args.repeats} repeats")
     kv("load average at start", load_average())
-    warn_if_busy()
+    other = OtherWork()
     rows = bench.sweep(model, ids, lengths, args.new_tokens, args.repeats, modes, not args.all_logits)
     print_table(["prompt", "cache", "TTFT ms", "best", "ms/token", "best", "tokens/s", "best", "load"],
                 [(r["prompt_tokens"], "on" if r["cache"] else "off", f"{r['ttft_ms_median']:.1f}",
@@ -148,12 +158,13 @@ def run_bench(args) -> None:
         identical = all(a["tokens"] == b["tokens"] for a in rows for b in rows
                         if a["prompt_tokens"] == b["prompt_tokens"])
         kv("cached and uncached tokens identical", identical)
+    busy = report_other_work(other)
     print("Medians on a shared machine. 'best' is the fastest single run.")
     name = f"bench_{args.model}" + ("_all_logits" if args.all_logits else "") + \
            (f"_t{args.threads}" if args.threads != 8 else "") + ("_cuda" if args.device == "cuda" else "")
     bench.save_report(name, {"model": args.model, "device": args.device, "threads": args.threads,
-                             "new_tokens": args.new_tokens, "repeats": args.repeats, "rows": rows,
-                             "speedup": gains})
+                             "new_tokens": args.new_tokens, "repeats": args.repeats, "other_cores": busy, "omp_wait_policy": wait_policy(),
+                             "rows": rows, "speedup": gains})
     kv("saved", short_path(plots.plot_latency(rows, name, args.model)))
 
 
@@ -162,7 +173,7 @@ def run_prefix(args) -> None:
     ids = tokenizer.encode(support_text())
     system, user = ids[:args.system_tokens], ids[args.system_tokens:args.system_tokens + args.user_tokens]
     heading(f"Prefix reuse: {len(system)} system tokens kept, {len(user)} new tokens per turn")
-    warn_if_busy()
+    other = OtherWork()
     r = bench.prefix_reuse(model, system, user, args.repeats)
     print_table(["turn", "tokens to prefill", "TTFT ms (median)", "best"],
                 [("nothing cached", len(system) + len(user), r["ttft_full_ms_median"], r["ttft_full_ms_best"]),
@@ -171,6 +182,7 @@ def run_prefix(args) -> None:
     kv("same reply either way", r["same_tokens"])
     kv("memory the kept prefix uses", r["kept_cache_bytes"] / MIB, "MiB")
     kv("load average", r["load"])
+    r.update(other_cores=report_other_work(other), omp_wait_policy=wait_policy())
     bench.save_report("prefix", r)
 
 
@@ -197,6 +209,7 @@ def run_breakdown(args) -> None:
     parts = {"tokenize": [], "prefill": [], "pick a token": [], "to text": []}
     heading(f"Where the first token's time goes: GPT-2 124M, {args.prompt_tokens} prompt tokens")
     kv("load average at start", load_average())
+    other = OtherWork()
     with torch.inference_mode():
         for _ in range(args.repeats):
             tokenizer._cache.clear()           # a new caller's words are not cached yet
@@ -220,10 +233,12 @@ def run_breakdown(args) -> None:
     timing = bench.measure_stream(lambda: stream_tokens(model, ids[:64], 32))
     kv("weights read for every token", size_gb, "GB")
     kv("best measured read bandwidth", bandwidth, "GB/s")
-    kv("floor: weights / bandwidth", 1000 * size_gb / bandwidth, "ms per token")
+    kv("estimate: weights / bandwidth", 1000 * size_gb / bandwidth, "ms per token")
     kv("measured decode step, median", median(timing.gaps_ms), "ms per token")
     kv("load average", load_average())
-    bench.save_report("breakdown", {"prompt_tokens": args.prompt_tokens, "weights_gb": size_gb,
+    busy = report_other_work(other)
+    bench.save_report("breakdown", {"other_cores": busy, "omp_wait_policy": wait_policy(),
+                                    "prompt_tokens": args.prompt_tokens, "weights_gb": size_gb,
                                     "bandwidth_gb_s": bandwidth, "decode_ms": median(timing.gaps_ms),
                                     "parts_ms": {n: median(v) for n, v in parts.items()}, "load": load_average()})
 

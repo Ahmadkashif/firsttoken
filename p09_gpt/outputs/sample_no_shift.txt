@@ -1,0 +1,9 @@
+$ ./vl -m p09_gpt generate 'I want to cancel my order' --model fault-no-shift
+
+== fault-no-shift, cache on, fault: none ==
+Customer: I want to cancel my order
+Agent:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+prompt tokens / new tokens                     11 / 60
+TTFT                                           4.27 ms  (load 11.8)
+decode speed                                   233.72 tokens/s

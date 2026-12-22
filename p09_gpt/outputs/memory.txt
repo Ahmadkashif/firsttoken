@@ -1,0 +1,10 @@
+$ ./vl -m p09_gpt memory
+
+== KV cache: 12 layers, 12 heads of 64, 4 bytes per number ==
+formula: 2 x layers x heads x head_dim x bytes 73,728 bytes per token
+tokens  computed bytes  measured bytes  MiB
+------  --------------  --------------  -----
+     1  73,728          73,728           0.07
+   128  9,437,184       9,437,184        9.00
+   512  37,748,736      37,748,736      36.00
+  1024  75,497,472      75,497,472      72.00

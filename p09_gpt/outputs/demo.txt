@@ -1,0 +1,121 @@
+$ ./vl -m p09_gpt demo --no-pause --no-play
+before the run: cores0-7 busy 12%
+
+== P9 GPT From Scratch: where the first token's time goes ==
+
+==============================================================================
+ STEP 1 of 8  Text becomes tokens
+==============================================================================
+The model never sees letters. It sees ids for chunks of bytes.
+The phone number is fictional. Watch what happens to it, and to the emoji.
+
+'I want to cancel my order'            tokens
+-------------------------------------  ------
+ours   I| want| to| cancel| my| order       6
+GPT-2  I| want| to| cancel| my| order       6
+
+'call me on 555-0142'                    tokens
+---------------------------------------  ------
+ours   c|a|ll| me| on| |5|5|5|-|0|1|4|2      14
+GPT-2  call| me| on| 555|-|01|42              7
+
+'I WANT TO CANCEL MY ORDER'                          tokens
+---------------------------------------------------  ------
+ours   I| W|A|N|T| T|O| C|A|N|C|E|L| M|Y| O|R|D|E|R      20
+GPT-2  I| WANT| TO| CAN|C|EL| MY| ORDER                   8
+
+'thanks 🙂'                             tokens
+-------------------------------------  ------
+ours   th|ank|s| |<f0>|<9f>|<99>|<82>       8
+GPT-2  thanks| 🙂                            2
+
+
+==============================================================================
+ STEP 2 of 8  Our own small model answers
+==============================================================================
+3.7 million parameters, trained on this CPU on synthetic support text.
+It learned the style. It knows no facts and can't look anything up.
+
+  Customer: I want to cancel my order
+  >  I've grasp that you're unsure about the cancellation charges for your account, and I'm here to assist you. To cancel your purchase, please follow these steps:
+    
+    1. Log in to your {{Online Company Portal Info}}
+  Customer: I WANT TO CANCEL MY ORDER
+  >  We're here to assist you in finding the information you need to report any problems you may be facing. Your feedback is important to us, and we want to ensure that you receive the appropriate support. To better assist you, could you please
+
+==============================================================================
+ STEP 3 of 8  The same class runs GPT-2 124M
+==============================================================================
+OpenAI's published weights, loaded into our code and compared with transformers.
+
+parameters                                     124,439,808
+largest logit difference vs transformers       9.5e-05
+same top token at every position               True
+
+==============================================================================
+ STEP 4 of 8  The KV cache, off and then on
+==============================================================================
+The same 400-token prompt and the same greedy reply, at real speed.
+
+  cache OFF
+  > Account Type}}'
+    4. **Account Type Info**: Look for an option labeled '{{Account Type}}'
+  cache ON
+  > Account Type}}'
+    4. **Account Type Info**: Look for an option labeled '{{Account Type}}'
+
+           TTFT ms  ms per token  tokens/s
+---------  -------  ------------  --------
+cache off   265.61        256.37      3.90
+cache on    226.92         53.49     18.70
+tokens identical                               True
+load average                                   6.84
+
+==============================================================================
+ STEP 5 of 8  Hear the wait
+==============================================================================
+This is a sound picture of the timings above, not speech. The beep marks the end
+of the caller's turn. Then one tick plays per token, at its measured time.
+
+  audio: p09_gpt/outputs/demo/ticks_cache_off.wav   (cache off)
+  audio: p09_gpt/outputs/demo/ticks_cache_on.wav   (cache on)
+
+==============================================================================
+ STEP 6 of 8  TTFT grows with the prompt, unless you reuse it
+==============================================================================
+The cache does not help the first token, because the prompt must be read once.
+But a system prompt is the same every turn, so keep its cache.
+
+prompt                          TTFT ms (median of 3)
+------------------------------  ---------------------
+32 tokens                                       74.54
+256 tokens                                     151.29
+900 tokens                                     833.23
+900 tokens, 876 already cached                  72.94
+same reply with the reused prefix              True
+load average                                   9.44
+
+==============================================================================
+ STEP 7 of 8  Choosing the next token
+==============================================================================
+GPT-2's most likely next tokens after: 'Thank you for calling. How can I'
+
+token       T=0.3  T=1    T=1, top-p 0.8
+----------  -----  -----  --------------
+' help'     99.9%  50.3%           62.8%
+' get'       0.0%   5.1%            6.3%
+' contact'   0.0%   3.7%            4.6%
+' tell'      0.0%   3.5%            4.4%
+' make'      0.0%   2.1%            2.6%
+' find'      0.0%   1.6%            2.0%
+
+==============================================================================
+ STEP 8 of 8  The numbers from this run
+==============================================================================
+Measured just now, on a shared CPU. Your run will differ a little.
+
+TTFT, 900-token prompt                         833.23 ms
+TTFT, same prompt with the prefix cached       72.94 ms
+decode speed with the cache                    18.70 tokens/s
+KV cache for 900 tokens                        63.28 MiB
+after the run: cores0-7 busy 13%

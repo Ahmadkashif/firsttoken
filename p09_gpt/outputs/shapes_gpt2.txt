@@ -1,0 +1,21 @@
+$ ./vl -m p09_gpt shapes --preset gpt2
+
+== gpt2: 12 layers, 12 heads, width 768, context 1024, vocab 50257 ==
+step                            shape (batch, time, ...)
+------------------------------  ------------------------
+token ids                       (1, 8)
+token + position embeddings     (1, 8, 768)
+Q, K, V, each split into heads  (1, 12, 8, 64)
+attention scores                (1, 12, 8, 8)
+heads joined again              (1, 8, 768)
+MLP, inside                     (1, 8, 3072)
+logits                          (1, 8, 50257)
+
+part                                      parameters   share
+----------------------------------------  -----------  ------
+token embeddings (also the output layer)  38,597,376    31.0%
+position embeddings                       786,432        0.6%
+attention, all layers                     28,348,416    22.8%
+MLP, all layers                           56,669,184    45.5%
+total, with LayerNorms                    124,439,808  100.0%
+extra parameters if the output layer were not tied 38,597,376

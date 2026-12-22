@@ -6,6 +6,7 @@ prints the same way, with a unit on every number.
 from __future__ import annotations
 
 import os
+import time
 from pathlib import Path
 from typing import Sequence
 
@@ -48,5 +49,22 @@ def short_path(path: str | Path) -> str:
 
 
 def load_average() -> float:
-    """1-minute load average. The machine is shared, so every timing prints this beside it."""
+    """1-minute load average. It counts our own threads too, so also see OtherWork."""
     return os.getloadavg()[0]
+
+
+class OtherWork:
+    """How many cores OTHER programs kept busy while we ran. High values mean noisy timings."""
+
+    def __init__(self):
+        self.began, self.others = time.perf_counter(), self._others_cpu_s()
+
+    @staticmethod
+    def _others_cpu_s() -> float:
+        with open("/proc/stat") as handle:
+            user, nice, system, _idle, _iowait, irq, softirq = map(int, handle.readline().split()[1:8])
+        ours = os.times()
+        return (user + nice + system + irq + softirq) / os.sysconf("SC_CLK_TCK") - ours.user - ours.system
+
+    def cores(self) -> float:
+        return max(0.0, (self._others_cpu_s() - self.others) / (time.perf_counter() - self.began))

@@ -1,0 +1,14 @@
+{
+ "system_tokens": 512,
+ "user_tokens": 24,
+ "repeats": 5,
+ "ttft_full_ms_median": 340.9009869210422,
+ "ttft_full_ms_best": 319.33159101754427,
+ "ttft_reused_ms_median": 62.101560179144144,
+ "ttft_reused_ms_best": 59.83627401292324,
+ "same_tokens": true,
+ "load": 12.9736328125,
+ "kept_cache_bytes": 37748736,
+ "other_cores": 3.53,
+ "omp_wait_policy": "not set"
+}

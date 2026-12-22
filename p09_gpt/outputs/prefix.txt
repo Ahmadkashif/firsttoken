@@ -1,0 +1,15 @@
+$ ./vl -m p09_gpt prefix
+before the run: cores0-7 busy 24%
+
+== Prefix reuse: 512 system tokens kept, 24 new tokens per turn ==
+turn                  tokens to prefill  TTFT ms (median)  best
+--------------------  -----------------  ----------------  ------
+nothing cached                      536            340.90  319.33
+system prompt cached                 24             62.10   59.84
+TTFT cut                                       5.49 x
+same reply either way                          True
+memory the kept prefix uses                    36.00 MiB
+load average                                   12.97
+OMP_WAIT_POLICY                                not set
+cores busy with other programs                 3.53 of 16  (busy: expect noisy timings)
+after the run: cores0-7 busy 18%

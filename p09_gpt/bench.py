@@ -30,8 +30,6 @@ from p09_gpt.generate import stream_tokens
 from p09_gpt.kvcache import cache_bytes
 from p09_gpt.model import GPT
 
-BUSY_LOAD = 4.0              # above this, another job is probably sharing our cores
-
 
 @dataclass
 class StreamTiming:

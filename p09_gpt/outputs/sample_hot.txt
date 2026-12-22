@@ -1,0 +1,9 @@
+$ ./vl -m p09_gpt generate 'I want to cancel my order' --temperature 1.8
+
+== own, cache on, fault: none ==
+Customer: I want to cancel my order
+Agent: Uction! I completely troubles about providing youn started on refunds of phone this actions rest or term from {{Cw decision via the account Change!I ag8. Follow avail ver directly u provided by you back solorating modifying your shippingages anization stages parding sub Your subscribe
+
+prompt tokens / new tokens                     11 / 60
+TTFT                                           40.51 ms  (load 11.2)
+decode speed                                   286.67 tokens/s

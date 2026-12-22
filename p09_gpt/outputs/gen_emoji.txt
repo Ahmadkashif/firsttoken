@@ -1,0 +1,8 @@
+$ ./vl -m p09_gpt generate 'Reply with a smile. Thanks a lot 🙂🙂 Bye 🙂🙂 Thanks 🙂🙂 Bye' --model gpt2 --greedy --max-new 16
+
+== gpt2, cache on, fault: none ==
+Reply with a smile. Thanks a lot 🙂🙂 Bye 🙂🙂 Thanks 🙂🙂 Bye 🙂🙂 Bye 🙂🙂 Bye 🙂🙂 Bye 🙂🙂 Bye
+
+prompt tokens / new tokens                     20 / 16
+TTFT                                           219.13 ms  (load 11.1)
+decode speed                                   7.95 tokens/s
