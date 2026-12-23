@@ -1,0 +1,15 @@
+$ ./vl -m p09_gpt parity --dtype fp64
+
+== Our GPT vs transformers, GPT-2 124M weights, fp64, sdpa attention ==
+tokens  largest difference  mean difference  largest logit  same top token
+------  ------------------  ---------------  -------------  --------------
+     5            8.53e-14         2.11e-14         130.28  True
+    11            1.56e-13         3.71e-14         147.69  True
+     5            1.99e-13         4.98e-14         156.05  True
+     8            2.13e-13         4.80e-14         114.87  True
+    85            3.06e-13         3.96e-14         323.15  True
+   111            3.06e-13         3.90e-14         331.22  True
+    97            3.06e-13         3.65e-14         288.49  True
+   208            1.62e-12         5.61e-14         339.46  True
+worst difference                               1.62e-12 (target: about 1e-4)
+parameters                                     124,439,808

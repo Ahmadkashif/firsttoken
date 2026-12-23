@@ -1,0 +1,10 @@
+$ ./vl -m p09_gpt generate 'The caller asked about her appointment, and the receptionist said' --model gpt2 --greedy --max-new 30 --inject cache-pos
+
+== gpt2, cache on, fault: cache-pos ==
+The caller asked about her appointment, and the receptionist said she was "not sure what to expect."
+
+"I'm not sure what to expect," the caller said. "I'm not sure what
+
+prompt tokens / new tokens                     12 / 30
+TTFT                                           227.04 ms  (load 11.1)
+decode speed                                   7.38 tokens/s

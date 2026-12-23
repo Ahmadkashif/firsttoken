@@ -1,0 +1,25 @@
+$ ./vl -m p09_gpt train
+
+== Train 'support': 4 layers, width 256, vocab 2048 ==
+parameters                                     3.75 million
+tokens per step                                4096
+training tokens available                      3,968,859
+fault                                          none
+load average at start                          8.69
+step     1  train 7.661  val 7.595  bits/byte 2.470  grad norm 4.01    0.0 min  load 9.0
+step   100  train 3.361  val 3.421  bits/byte 1.113  grad norm 1.03    1.0 min  load 11.5
+step   200  train 2.573  val 2.656  bits/byte 0.864  grad norm 0.90    1.9 min  load 11.6
+step   300  train 2.036  val 2.197  bits/byte 0.715  grad norm 1.01    2.7 min  load 12.6
+step   400  train 1.861  val 1.930  bits/byte 0.628  grad norm 1.02    3.8 min  load 13.1
+step   500  train 1.533  val 1.747  bits/byte 0.568  grad norm 1.05    4.9 min  load 14.2
+step   600  train 1.521  val 1.603  bits/byte 0.521  grad norm 1.00    6.1 min  load 14.1
+step   700  train 1.557  val 1.511  bits/byte 0.492  grad norm 1.06    7.0 min  load 13.5
+step   800  train 1.240  val 1.453  bits/byte 0.473  grad norm 0.99    7.8 min  load 14.0
+step   900  train 1.202  val 1.412  bits/byte 0.459  grad norm 0.97    8.6 min  load 12.1
+step  1000  train 1.274  val 1.383  bits/byte 0.450  grad norm 1.04    9.6 min  load 13.1
+median training speed                          8,109 tokens/s
+stopped early by --max-minutes                 False
+saved                                          checkpoints/support.pt
+steps  val loss  perplexity  bits/byte  minutes  tokens/s
+-----  --------  ----------  ---------  -------  --------
+ 1000     1.289        3.63      0.416     9.58      8109

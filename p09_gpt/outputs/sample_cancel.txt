@@ -1,0 +1,12 @@
+$ ./vl -m p09_gpt generate 'I want to cancel my order'
+
+== own, cache on, fault: none ==
+Customer: I want to cancel my order
+Agent: I've grasp that you're unsure about the cancellation charges for your account, and I'm here to assist you. To cancel your purchase, please follow these steps:
+
+1. Log in to your {{Online Company Portal Info}} using your credentials.
+2. Navigate to the '{{Online
+
+prompt tokens / new tokens                     11 / 60
+TTFT                                           21.20 ms  (load 15.9)
+decode speed                                   76.41 tokens/s

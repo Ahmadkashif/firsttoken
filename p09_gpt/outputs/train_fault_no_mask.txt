@@ -1,0 +1,20 @@
+$ ./vl -m p09_gpt train --name fault-no-mask --inject no-mask --steps 150 --warmup 15 --eval-every 50
+before the run: cores0-7 busy 49%
+
+== Train 'fault-no-mask': 4 layers, width 256, vocab 2048 ==
+parameters                                     3.75 million
+tokens per step                                4096
+training tokens available                      3,968,859
+fault                                          no-mask
+load average at start                          9.33
+step     1  train 7.656  val 7.484  bits/byte 2.434  grad norm 3.86    0.0 min  load 9.5
+step    50  train 3.806  val 3.954  bits/byte 1.286  grad norm 0.80    1.5 min  load 21.8
+step   100  train 3.375  val 3.438  bits/byte 1.118  grad norm 0.78    2.5 min  load 19.1
+step   150  train 3.056  val 3.285  bits/byte 1.068  grad norm 0.63    3.3 min  load 16.5
+median training speed                          3,891 tokens/s
+stopped early by --max-minutes                 False
+saved                                          checkpoints/fault-no-mask.pt
+steps  val loss  perplexity  bits/byte  minutes  tokens/s
+-----  --------  ----------  ---------  -------  --------
+  150     3.177       23.97      1.025     3.31      3891
+after the run: cores0-7 busy 31%

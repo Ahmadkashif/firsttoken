@@ -1,0 +1,16 @@
+$ ./vl -m p09_gpt attention 'The caller lost her card so she' --no-scale
+
+== GPT-2 layer 2, head 9: each row reads from the columns ==
+token    The    caller   lost   her   card   so    she
+-------  ----  -------  -----  ----  -----  ----  ----
+The      1.00     0.00   0.00  0.00   0.00  0.00  0.00
+ caller  1.00     0.00   0.00  0.00   0.00  0.00  0.00
+ lost    0.00     1.00   0.00  0.00   0.00  0.00  0.00
+ her     0.01     0.99   0.00  0.00   0.00  0.00  0.00
+ card    0.01     0.00   0.11  0.12   0.75  0.00  0.00
+ so      0.00     0.00   0.00  0.00   1.00  0.00  0.00
+ she     0.00     0.00   0.00  0.00   1.00  0.00  0.00
+variance of raw Q.K scores                     445.60
+variance after dividing by sqrt(64) = 8        6.96
+average largest weight per row                 0.96
+saved                                          p09_gpt/outputs/attention_noscale.png

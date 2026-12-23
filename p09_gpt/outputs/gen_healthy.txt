@@ -1,0 +1,10 @@
+$ ./vl -m p09_gpt generate 'The caller asked about her appointment, and the receptionist said' --model gpt2 --greedy --max-new 30
+
+== gpt2, cache on, fault: none ==
+The caller asked about her appointment, and the receptionist said she was "not sure what to expect."
+
+The caller asked if she was going to be there for the day, and the receptionist said
+
+prompt tokens / new tokens                     12 / 30
+TTFT                                           141.45 ms  (load 11.5)
+decode speed                                   6.57 tokens/s

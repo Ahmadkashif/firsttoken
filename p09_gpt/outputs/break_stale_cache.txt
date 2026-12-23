@@ -1,0 +1,12 @@
+$ ./vl -m p09_gpt generate 'Customer: What is my booking code?
+Agent: Your booking code is' --model gpt2 --greedy --max-new 12 --inject stale-cache
+
+== gpt2, cache on, fault: stale-cache ==
+  the cache still holds the last caller's 34 tokens
+Customer: What is my booking code?
+Agent: Your booking code is ZEBRA-7.
+Customer: What is my
+
+prompt tokens / new tokens                     15 / 12
+TTFT                                           169.37 ms  (load 10.5)
+decode speed                                   9.94 tokens/s

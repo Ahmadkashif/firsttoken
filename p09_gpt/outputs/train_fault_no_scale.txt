@@ -1,0 +1,20 @@
+$ ./vl -m p09_gpt train --name fault-no-scale --inject no-scale --steps 150 --warmup 15 --eval-every 50
+before the run: cores0-7 busy 77%
+
+== Train 'fault-no-scale': 4 layers, width 256, vocab 2048 ==
+parameters                                     3.75 million
+tokens per step                                4096
+training tokens available                      3,968,859
+fault                                          no-scale
+load average at start                          13.37
+step     1  train 7.659  val 7.482  bits/byte 2.434  grad norm 3.96    0.1 min  load 13.4
+step    50  train 3.831  val 3.968  bits/byte 1.291  grad norm 1.02    1.4 min  load 13.5
+step   100  train 3.336  val 3.395  bits/byte 1.104  grad norm 0.94    2.5 min  load 16.7
+step   150  train 2.965  val 3.189  bits/byte 1.037  grad norm 0.87    3.3 min  load 14.3
+median training speed                          3,524 tokens/s
+stopped early by --max-minutes                 False
+saved                                          checkpoints/fault-no-scale.pt
+steps  val loss  perplexity  bits/byte  minutes  tokens/s
+-----  --------  ----------  ---------  -------  --------
+  150     3.068       21.50      0.990     3.33      3524
+after the run: cores0-7 busy 14%

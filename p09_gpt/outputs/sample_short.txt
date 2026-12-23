@@ -1,0 +1,9 @@
+$ ./vl -m p09_gpt generate 'I want to cancel my order' --model short
+
+== short, cache on, fault: none ==
+Customer: I want to cancel my order
+Agent: I'm here to assist you're facing. To better understand that you please provide me with the status of the necessary information about the status of your interest in which you're here to assist you with the process. I'm here to assist you can assist you with the issue you with the process. To
+
+prompt tokens / new tokens                     11 / 60
+TTFT                                           5.06 ms  (load 11.8)
+decode speed                                   144.79 tokens/s

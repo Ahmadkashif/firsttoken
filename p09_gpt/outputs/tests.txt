@@ -1,0 +1,11 @@
+$ ./vl -m pytest p09_gpt -q -rxs --durations=3
+.......x................................................................ [ 81%]
+..........x.....                                                         [100%]
+============================= slowest 3 durations ==============================
+83.01s call     p09_gpt/tests/test_model.py::test_one_batch_can_be_memorized
+71.98s call     p09_gpt/tests/test_trained.py::test_samples_in_domain
+48.21s call     p09_gpt/tests/test_generate.py::test_greedy_identical_own_model[Customer: HELP\nAgent:]
+=========================== short test summary info ============================
+XFAIL p09_gpt/tests/test_bench.py::test_gpu_report - The spec asks for T4 numbers. This machine has no GPU; run bench --device cuda on one.
+XFAIL p09_gpt/tests/test_parity.py::test_logits_fp32 - Rounding alone gives up to 6.4e-4 in fp32, because GPT-2's logits are in the hundreds. The fp64 test shows no gap beyond rounding.
+86 passed, 2 xfailed in 497.34s (0:08:17)

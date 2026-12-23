@@ -1,0 +1,21 @@
+$ ./vl -m p09_gpt bpe-train --vocab 2048 --trace 12
+
+== Train a BPE tokenizer with 2048 tokens ==
+training text                                  17.85 MB (all of the training split)
+  merge   1:       b'o' + b'u'       -> b'ou'        seen 376,006 times
+  merge   2:       b' ' + b't'       -> b' t'        seen 374,394 times
+  merge   3:       b' ' + b'a'       -> b' a'        seen 318,409 times
+  merge   4:       b'e' + b'r'       -> b'er'        seen 248,249 times
+  merge   5:       b' ' + b'y'       -> b' y'        seen 216,383 times
+  merge   6:      b' y' + b'ou'      -> b' you'      seen 215,883 times
+  merge   7:       b'i' + b'n'       -> b'in'        seen 206,091 times
+  merge   8:       b'r' + b'e'       -> b're'        seen 199,130 times
+  merge   9:      b' t' + b'h'       -> b' th'       seen 193,837 times
+  merge  10:       b'o' + b'n'       -> b'on'        seen 167,889 times
+  merge  11:       b'o' + b'r'       -> b'or'        seen 165,759 times
+  merge  12:       b's' + b't'       -> b'st'        seen 161,032 times
+merges learned                                 1791
+training time                                  5.76 s  (load 16.3)
+bytes per token on validation text             4.47
+longest tokens                                 ' representatives', ' representative', ' reimbursements', ' reimbursement', ' inconvenience', ' understanding', ' comprehensive', ' Alternatively'
+saved                                          checkpoints/tokenizer_2048.json

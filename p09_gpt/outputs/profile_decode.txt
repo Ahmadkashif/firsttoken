@@ -1,0 +1,15 @@
+$ ./vl -m p09_gpt profile
+before the run: cores0-7 busy 9%
+
+== Profile: gpt2, decode, 16 forward pass(es), load 7.4 ==
+operation                                    calls  self ms  share
+-------------------------------------------  -----  -------  -----
+addmm                                          768   909.03  68.5%
+mm                                              16   234.06  17.6%
+_scaled_dot_product_flash_attention_for_cpu    192   146.02  11.0%
+linear                                         784     4.65   0.4%
+copy_                                         1152     4.38   0.3%
+gelu                                           192     3.53   0.3%
+native_layer_norm                              400     3.06   0.2%
+as_strided                                    5664     2.90   0.2%
+after the run: cores0-7 busy 10%

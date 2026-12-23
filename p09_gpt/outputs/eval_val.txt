@@ -1,0 +1,9 @@
+$ ./vl -m p09_gpt eval
+
+== 'support' on val: the same tokens for both models ==
+model         loss (nats/token)  perplexity  bits per byte
+------------  -----------------  ----------  -------------
+bigram table              2.691       14.74          0.868
+our GPT                   1.289        3.63          0.416
+tokens scored                                  44,544
+bytes per token                                4.47

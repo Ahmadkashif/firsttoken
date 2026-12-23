@@ -1,0 +1,11 @@
+$ ./vl -m p09_gpt generate 'when will I get my refund?' --seed 1
+
+== own, cache on, fault: none ==
+Customer: when will I get my refund?
+Agent: I'm on it! I understand your need to know the situations in which you can request a refund. Here are some common scenarios:
+
+1. **Product/Service Defect:** If the product or service you purchased has a defect or does not meet the description provided,
+
+prompt tokens / new tokens                     12 / 60
+TTFT                                           4.66 ms  (load 11.2)
+decode speed                                   243.83 tokens/s

@@ -1,0 +1,21 @@
+$ ./vl -m p09_gpt breakdown
+before the run: cores0-7 busy 14%
+
+== Where the first token's time goes: GPT-2 124M, 512 prompt tokens ==
+load average at start                          11.45
+part          ms (median)  share
+------------  -----------  -----
+tokenize            3.329   1.1%
+prefill           298.490  98.8%
+pick a token        0.164   0.1%
+to text             0.010   0.0%
+
+== Why decode is bound by memory ==
+weights read for every token                   0.50 GB
+best measured read bandwidth                   12.91 GB/s
+estimate: weights / bandwidth                  38.56 ms per token
+measured decode step, median                   49.44 ms per token
+load average                                   11.66
+OMP_WAIT_POLICY                                not set
+cores busy with other programs                 3.51 of 16  (busy: expect noisy timings)
+after the run: cores0-7 busy 11%

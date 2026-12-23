@@ -1,0 +1,18 @@
+$ ./vl -m p09_gpt ablate --vocab 8192
+
+== Ablation: vocab 8192, 3.0 MB of text, 148 steps ==
+parameters                                     5.32 million
+tokens per step                                4096
+training tokens available                      610,101
+fault                                          none
+load average at start                          32.00
+step     1  train 9.060  val 8.765  bits/byte 2.577  grad norm 3.97    0.1 min  load 31.1
+step    50  train 3.769  val 3.917  bits/byte 1.151  grad norm 0.96    3.1 min  load 36.8
+step   100  train 3.004  val 3.347  bits/byte 0.984  grad norm 0.86    5.9 min  load 36.9
+step   148  train 3.092  val 3.197  bits/byte 0.940  grad norm 1.06    8.2 min  load 24.5
+median training speed                          1,315 tokens/s
+stopped early by --max-minutes                 False
+saved                                          checkpoints/ablate-8192.pt
+steps  val loss  perplexity  bits/byte  minutes  tokens/s
+-----  --------  ----------  ---------  -------  --------
+  148     3.070       21.55      0.904     8.20      1315

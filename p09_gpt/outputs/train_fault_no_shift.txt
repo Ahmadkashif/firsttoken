@@ -1,0 +1,20 @@
+$ ./vl -m p09_gpt train --name fault-no-shift --inject no-shift --steps 150 --warmup 15 --eval-every 50
+before the run: cores0-7 busy 25%
+
+== Train 'fault-no-shift': 4 layers, width 256, vocab 2048 ==
+parameters                                     3.75 million
+tokens per step                                4096
+training tokens available                      3,968,859
+fault                                          no-shift
+load average at start                          11.68
+step     1  train 6.493  val 7.587  bits/byte 2.468  grad norm 6.63    0.0 min  load 11.7
+step    50  train 0.076  val 11.065  bits/byte 3.599  grad norm 0.08    0.8 min  load 14.4
+step   100  train 0.018  val 12.424  bits/byte 4.041  grad norm 0.03    1.6 min  load 13.7
+step   150  train 0.008  val 12.774  bits/byte 4.155  grad norm 0.01    2.3 min  load 13.9
+median training speed                          4,740 tokens/s
+stopped early by --max-minutes                 False
+saved                                          checkpoints/fault-no-shift.pt
+steps  val loss  perplexity  bits/byte  minutes  tokens/s
+-----  --------  ----------  ---------  -------  --------
+  150    12.791   359035.71      4.126     2.29      4740
+after the run: cores0-7 busy 23%

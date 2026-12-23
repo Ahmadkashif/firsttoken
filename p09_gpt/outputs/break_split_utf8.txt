@@ -1,0 +1,9 @@
+$ ./vl -m p09_gpt generate 'Reply with a smile. Thanks a lot 🙂🙂 Bye 🙂🙂 Thanks 🙂🙂 Bye' --model gpt2 --greedy --max-new 16 --inject split-utf8
+
+== gpt2, cache on, fault: split-utf8 ==
+Reply with a smile. Thanks a lot 🙂🙂 Bye 🙂🙂 Thanks 🙂🙂 Bye 🙂��� Bye 🙂��� Bye 🙂��� Bye 🙂��� Bye
+
+prompt tokens / new tokens                     20 / 16
+TTFT                                           172.54 ms  (load 10.5)
+decode speed                                   8.21 tokens/s
+broken characters shown                        12
